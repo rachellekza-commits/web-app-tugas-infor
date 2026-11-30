@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smantu Bersih</title>
+<style>
+  /* ===== CSS: tampilan lucu bergaya stiker ===== */
+  :root {
+    --ungu: #7b4bd8;
+    --ungu-tua: #3b2a6b;
+    --ungu-muda: #efe7ff;
+    --hijau: #5bb134;
+    --biru: #3aa0f0;
+    --kuning: #ffd23f;
+    --putih: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ungu-tua); line-height: 1.5; background: var(--ungu-muda);
+    font-family: "Chalkboard SE", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+  header { background: var(--biru); padding: 28px 0 56px; color: var(--putih); border-bottom: 5px solid var(--ungu-tua); }
+  .judul { display: flex; align-items: center; gap: 16px; }
+  .maskot { font-size: 4rem; display: inline-block; animation: goyang 1.8s ease-in-out infinite; transform-origin: bottom center; }
+  @keyframes goyang { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  @media (prefers-reduced-motion: reduce) { .maskot { animation: kucing; } }
+  header h1 { margin: 0; font-size: 2.2rem; }
+  header p { margin: 2px 0 0; }
+  .gelembung {
+    background: var(--kuning); color: var(--ungu-tua); border: 3px solid var(--ungu-tua);
+    border-radius: 20px; padding: 10px 16px; margin-top: 16px; font-weight: bold; display: inline-block;
+  }
+
+  main { margin-top: -34px; padding-bottom: 40px; }
+  .kartu {
+    background: var(--putih); border: 3px solid var(--ungu-tua); border-radius: 22px;
+    box-shadow: 5px 5px 0 var(--ungu-tua); padding: 18px; margin-bottom: 22px;
+  }
+  h2 { margin: 0 0 12px; font-size: 1.3rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .stat { border: 3px solid var(--ungu-tua); border-radius: 22px; box-shadow: 5px 5px 0 var(--ungu-tua); padding: 12px 14px; text-align: center; }
+  .stat b { display: block; font-size: 2rem; line-height: 1.1; }
+  .stat:nth-child(1) { background: var(--hijau); color: var(--putih); }
+  .stat:nth-child(2) { background: var(--ungu); color: var(--putih); }
+  .stat:nth-child(3) { background: var(--kuning); }
+
+  form { display: grid; gap: 12px; }
+  .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { font-weight: bold; display: block; margin-bottom: 3px; }
+  input[type=text], input[type=date], select {
+    width: 100%; padding: 9px 12px; font: inherit; color: inherit;
+    border: 3px solid var(--ungu-tua); border-radius: 14px; background: var(--ungu-muda);
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 4px solid var(--biru); outline-offset: 2px; }
+  .pilihan { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pilihan label {
+    margin: 0; cursor: pointer; border: 3px solid var(--ungu-tua); border-radius: 999px;
+    padding: 5px 12px; background: var(--putih); font-weight: normal;
+  }
+  .pilihan input { display:  kucing; }
+  .pilihan label:has(input:checked) { background: var(--ungu); color: var(--putih); }
+  .pilihan label:has(input:focus-visible) { outline: 4px solid var(--biru); }
+  button {
+    font: inherit; font-weight: bold; cursor: pointer; color: var(--ungu-tua);
+    background: var(--kuning); border: 3px solid var(--ungu-tua); border-radius: 999px;
+    padding: 10px 22px; box-shadow: 3px 3px 0 var(--ungu-tua);
+  }
+  button:active { transform: translate(3px, 3px); box-shadow: none; }
+  .kecil { padding: 3px 12px; font-size: .85rem; box-shadow: 2px 2px 0 var(--ungu-tua); }
+  .selesai-btn { background: var(--hijau); color: var(--putih); }
+  .hapus { background: var(--putih); }
+
+  /* Jadwal piket */
+  .jalur { background: var(--ungu-muda); border: 3px solid var(--ungu-tua); border-radius: 999px; height: 22px; overflow: hidden; }
+  .isi { height: 100%; transition: width .4s; }
+  .piket { display: grid; gap: 8px; margin-top: 12px; }
+  .piket label { display: flex; align-items: center; gap: 10px; background: var(--ungu-muda); border-radius: 14px; padding: 8px 12px; margin: 0; cursor: pointer; font-weight: normal; }
+  .piket input { width: 22px; height: 22px; accent-color: var(--hijau); }
+  .piket label.centang { text-decoration: line-through; opacity: .7; }
+
+  /* Papan skor area */
+  .area { display: grid; grid-template-columns: 130px 1fr 80px; gap: 10px; align-items: center; margin-bottom: 8px; }
+
+  /* Laporan */
+  .laporan { border: 3px solid var(--ungu-tua); border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; background: var(--ungu-muda); }
+  .laporan h3 { margin: 0; font-size: 1.1rem; }
+  .laporan.beres { opacity: .7; }
+  .laporan.beres h3 { text-decoration: line-through; }
+  .info { font-size: .92rem; }
+  .lencana { display: inline-block; border: 3px solid var(--ungu-tua); border-radius: 999px; padding: 1px 12px; font-weight: bold; font-size: .9rem; margin: 6px 0; }
+  .bersih { background: var(--hijau); color: var(--putih); }
+  .lumayan { background: var(--kuning); }
+  .kotor { background: var(--ungu); color: var(--putih); }
+  .kosong { text-align: center; padding: 12px 0; }
+
+  ul.ide { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  ul.ide li { background: var(--ungu-muda); border-radius: 14px; padding: 8px 12px; }
+
+  @media (max-width: 560px) {
+    .baris { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.7rem; }
+    .area { grid-template-columns: 100px 1fr 66px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HTML: struktur halaman ===== -->
+<header>
+  <div class="wrap">
+    <div class="judul">
+      <div class="maskot" id="maskot">🧹</div>
+      <div>
+        <h1>Smantu Bersih</h1>
+        <p>Lapor, bersihkan, dan kumpulkan bintang bersama teman-teman!</p>
+      </div>
+    </div>
+    <div class="gelembung" id="ucapan">Halo! Ada sudut sekolah yang perlu dibersihkan?</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="stats">
+    <div class="stat"><b id="stLaporan">0</b>laporan masuk 📋</div>
+    <div class="stat"><b id="stMisi">0</b>misi menunggu 🧽</div>
+    <div class="stat"><b id="stBintang">0</b><span id="stLevel">Pemula Bersih 🌱</span></div>
+  </section>
+
+  <section class="kartu">
+    <h2>📣 Lapor kondisi sekolah</h2>
+    <form id="form">
+      <div class="baris">
+        <div><label for="tgl">Tanggal</label><input type="date" id="tgl" required></div>
+        <div>
+          <label for="area">Area sekolah</label>
+          <select id="area">
+            <option>Ruang kelas</option>
+            <option>Halaman</option>
+            <option>Toilet</option>
+            <option>Kantin</option>
+            <option>Perpustakaan</option>
+            <option>Lapangan</option>
+            <option>Selokan</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label>Bagaimana kondisinya?</label>
+        <div class="pilihan">
+          <label><input type="radio" name="kondisi" value="bersih" checked>😍 Bersih</label>
+          <label><input type="radio" name="kondisi" value="lumayan">🙂 Lumayan</label>
+          <label><input type="radio" name="kondisi" value="kotor">😵 Kotor</label>
+        </div>
+      </div>
+      <div>
+        <label>Masalah yang terlihat (boleh lebih dari satu)</label>
+        <div class="pilihan" id="masalah">
+          <label><input type="checkbox" value="Sampah berserakan">🗑️ Sampah berserakan</label>
+          <label><input type="checkbox" value="Lantai kotor">🧼 Lantai kotor</label>
+          <label><input type="checkbox" value="Toilet bau">🚽 Toilet bau</label>
+          <label><input type="checkbox" value="Selokan tersumbat">💧 Selokan tersumbat</label>
+          <label><input type="checkbox" value="Coretan dinding">🖍️ Coretan dinding</label>
+          <label><input type="checkbox" value="Tanaman layu">🥀 Tanaman layu</label>
+        </div>
+      </div>
+      <div><label for="catatan">Catatan</label><input type="text" id="catatan" maxlength="80" placeholder="Contoh: dekat pintu belakang kantin"></div>
+      <div><button type="submit">Kirim laporan ✨</button></div>
+    </form>
+  </section>
+
+  <section class="kartu">
+    <h2>✅ Piket hari ini</h2>
+    <div class="jalur"><div class="isi" id="barPiket" style="background:var(--hijau)"></div></div>
+    <div class="piket" id="piket"></div>
+  </section>
+
+  <section class="kartu">
+    <h2>🏆 Papan skor kebersihan area</h2>
+    <div id="skor"></div>
+  </section>
+
+  <section class="kartu">
+    <h2>📒 Daftar laporan dan misi bersih</h2>
+    <div id="daftar"></div>
+  </section>
+
+  <section class="kartu">
+    <h2>💡 Ide sekolah kinclong</h2>
+    <ul class="ide">
+      <li>🗑️ Sediakan tempat sampah terpisah untuk organik dan anorganik.</li>
+      <li>📅 Buat jadwal piket kelas yang adil dan bergilir.</li>
+      <li>🌳 Adopsi satu tanaman per kelas dan rawat bersama.</li>
+      <li>🎨 Ganti coretan dinding dengan mural karya siswa.</li>
+      <li>🎉 Beri bintang kelas terbersih setiap minggu.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+  // ===== JavaScript: logika aplikasi =====
+  const KONDISI = {
+    bersih:  { emoji: "😍", teks: "Bersih",  skor: 3, poin: 0 },
+    lumayan: { emoji: "🙂", teks: "Lumayan", skor: 2, poin: 1 },
+    kotor:   { emoji: "😵", teks: "Kotor",   skor: 1, poin: 2 }
+  };
+  const PIKET = [
+    "🧹 Sapu lantai kelas",
+    "🗑️ Buang sampah ke tempatnya",
+    "🧽 Hapus papan tulis",
+    "🫧 Bersihkan selokan",
+    "🪑 Rapikan meja dan kursi"
+  ];
+
+  function muat(kunci, awal) {
+    try { return JSON.parse(localStorage.getItem(kunci)) || awal; } catch (e) { return awal; }
+  }
+  function simpan() {
+    try {
+      localStorage.setItem("kinclong-laporan", JSON.stringify(laporan));
+      localStorage.setItem("kinclong-piket", JSON.stringify(piket));
+    } catch (e) {}
+  }
+  function hariIni() { return new Date().toLocaleDateString("sv-SE"); } // format AAAA-BB-HH
+  function aman(teks) {
+    const d = document.createElement("div");
+    d.textContent = teks;
+    return d.innerHTML;
+  }
+
+  let laporan = muat("kinclong-laporan", []);
+  let piket = muat("kinclong-piket", { tgl: "", centang: [], total: 0 });
+
+  // Piket dimulai ulang setiap hari baru
+  function segarkanPiket() {
+    if (piket.tgl !== hariIni()) { piket.tgl = hariIni(); piket.centang = []; }
+  }
+
+  document.getElementById("tgl").value = hariIni();
+
+  // Kirim laporan baru
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    laporan.unshift({
+      id: Date.now(),
+      tgl: document.getElementById("tgl").value,
+      area: document.getElementById("area").value,
+      kondisi: document.querySelector("input[name=kondisi]:checked").value,
+      masalah: [...document.querySelectorAll("#masalah input:checked")].map(c => c.value),
+      catatan: document.getElementById("catatan").value.trim(),
+      selesai: false
+    });
+    simpan();
+    this.reset();
+    document.getElementById("tgl").value = hariIni();
+    tampil();
+  });
+
+  function selesaikan(id) {
+    const l = laporan.find(x => x.id === id);
+    if (l) l.selesai = !l.selesai;
+    simpan(); tampil();
+  }
+  function hapus(id) {
+    if (!confirm("Hapus laporan ini?")) return;
+    laporan = laporan.filter(x => x.id !== id);
+    simpan(); tampil();
+  }
+  function togglePiket(i) {
+    segarkanPiket();
+    const pos = piket.centang.indexOf(i);
+    if (pos >= 0) { piket.centang.splice(pos, 1); piket.total--; }
+    else { piket.centang.push(i); piket.total++; }
+    simpan(); tampil();
+  }
+
+  function tampil() {
+    segarkanPiket();
+
+    // 1. Ringkasan angka dan bintang
+    const misi = laporan.filter(l => l.kondisi !== "bersih" && !l.selesai).length;
+    const poinMisi = laporan.filter(l => l.selesai).reduce((a, l) => a + KONDISI[l.kondisi].poin, 0);
+    const bintang = poinMisi + piket.total;
+    const level = bintang < 5 ? "Pemula Bersih 🌱" : bintang < 15 ? "Pahlawan Bersih 🦸" : "Raja Kinclong 👑";
+    document.getElementById("stLaporan").textContent = laporan.length;
+    document.getElementById("stMisi").textContent = misi;
+    document.getElementById("stBintang").textContent = bintang + " ⭐";
+    document.getElementById("stLevel").textContent = level;
+
+    // 2. Maskot dan ucapan sesuai persen laporan bersih
+    const bersih = laporan.filter(l => l.kondisi === "bersih").length;
+    const rasio = laporan.length ? bersih / laporan.length : null;
+    const maskot = document.getElementById("maskot");
+    const ucapan = document.getElementById("ucapan");
+    if (rasio === null) { maskot.textContent = "🧹"; ucapan.textContent = "Halo! Ada sudut sekolah yang perlu dibersihkan?"; }
+    else if (rasio >= 0.7) { maskot.textContent = "🤩"; ucapan.textContent = "Wah, sekolah kita kinclong! Pertahankan ya!"; }
+    else if (rasio >= 0.4) { maskot.textContent = "🙂"; ucapan.textContent = "Lumayan bersih. Yuk selesaikan misi yang tersisa!"; }
+    else { maskot.textContent = "😵"; ucapan.textContent = "Banyak yang kotor nih. Ayo bersihkan bareng-bareng!"; }
+
+    // 3. Piket hari ini
+    document.getElementById("barPiket").style.width = (piket.centang.length / PIKET.length * 100) + "%";
+    document.getElementById("piket").innerHTML = PIKET.map((t, i) => `
+      <label class="${piket.centang.includes(i) ? "centang" : ""}">
+        <input type="checkbox" ${piket.centang.includes(i) ? "checked" : ""} onchange="togglePiket(${i})"> ${t}
+      </label>`).join("") +
+      (piket.centang.length === PIKET.length ? '<div class="gelembung">Piket selesai semua! Kamu hebat 🎉</div>' : "");
+
+    // 4. Papan skor per area (rata-rata skor kondisi)
+    const perArea = {};
+    laporan.forEach(l => {
+      perArea[l.area] = perArea[l.area] || { jumlah: 0, skor: 0 };
+      perArea[l.area].jumlah++;
+      perArea[l.area].skor += KONDISI[l.kondisi].skor;
+    });
+    const urut = Object.entries(perArea).map(([a, v]) => ({ area: a, rata: v.skor / v.jumlah })).sort((x, y) => y.rata - x.rata);
+    document.getElementById("skor").innerHTML = urut.length === 0
+      ? '<p class="kosong">Papan skor muncul setelah ada laporan.</p>'
+      : urut.map(u => {
+          const warna = u.rata >= 2.5 ? "var(--hijau)" : u.rata >= 1.8 ? "var(--kuning)" : "var(--ungu)";
+          return `<div class="area"><b>${aman(u.area)}</b>
+            <div class="jalur"><div class="isi" style="width:${u.rata / 3 * 100}%;background:${warna}"></div></div>
+            <span>${"⭐".repeat(Math.round(u.rata))}</span></div>`;
+        }).join("");
+
+    // 5. Daftar laporan
+    document.getElementById("daftar").innerHTML = laporan.length === 0
+      ? '<p class="kosong">Belum ada laporan. Ayo kirim laporan pertamamu! 🧼</p>'
+      : laporan.map(l => {
+          const k = KONDISI[l.kondisi];
+          const tanggal = new Date(l.tgl + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+          const tombolMisi = l.kondisi !== "bersih"
+            ? `<button class="kecil selesai-btn" onclick="selesaikan(${l.id})">${l.selesai ? "Buka lagi" : "Misi selesai ✅ (+" + k.poin + " ⭐)"}</button>` : "";
+          return `
+          <div class="laporan ${l.selesai ? "beres" : ""}">
+            <h3>${aman(l.area)} &bull; ${tanggal}</h3>
+            <span class="lencana ${l.kondisi}">${k.emoji} ${k.teks}</span>
+            <div class="info">${l.masalah.length ? "Masalah: " + l.masalah.join(", ") + "<br>" : ""}${l.catatan ? "Catatan: " + aman(l.catatan) : ""}</div>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${tombolMisi}
+              <button class="kecil hapus" onclick="hapus(${l.id})">Hapus</button></div>
+          </div>`;
+        }).join("");
+  }
+
+  tampil();
+</script>
+</body>
+</html>
